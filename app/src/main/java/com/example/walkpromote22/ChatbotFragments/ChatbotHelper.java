@@ -8,6 +8,8 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.example.walkpromote22.BuildConfig;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -32,13 +34,17 @@ import okhttp3.logging.HttpLoggingInterceptor;
 public class ChatbotHelper {
     private static final String TAG = "ChatbotHelper";
     // 基础 URL，后续需拼接具体接口路径
-    private static final String OPENAI_API_URL = "https://xiaoai.plus/v1";
-    private final String apiKey="sk-O62I7CQRETZ1dSFevmJWqdsJtsfWmg91sbBdWY8tJDRbgYTm";;
+    private static final String OPENAI_API_URL = BuildConfig.AI_API_BASE_URL;
+    private final String apiKey = BuildConfig.AI_API_KEY;
     private OkHttpClient client;
 
     public ChatbotHelper() {
         HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
-        loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+        loggingInterceptor.setLevel(
+                BuildConfig.DEBUG
+                        ? HttpLoggingInterceptor.Level.BASIC
+                        : HttpLoggingInterceptor.Level.NONE
+        );
 
         client = new OkHttpClient.Builder()
                 .addInterceptor(loggingInterceptor)

@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.amap.api.maps.model.LatLng;
+import com.example.walkpromote22.BuildConfig;
 import com.example.walkpromote22.data.dao.POIDao;
 
 import com.example.walkpromote22.data.dao.PoiAreaCoverageDao;
@@ -74,7 +75,7 @@ public class GeographyAgent {
 
     public static double distanceOfRoute;
     /** 高德 Web 服务 Key */
-    private static final String AMAP_KEY = "c544938179068737b29bcd4456a87428";
+    private static final String AMAP_KEY = BuildConfig.AMAP_WEB_KEY;
 
     /** OpenAI Key（上线前移出源码） */
 
@@ -1704,4 +1705,3 @@ public class GeographyAgent {
     }
 
 }
-

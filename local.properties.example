@@ -1,0 +1,7 @@
+# Copy this file to local.properties and replace the placeholders.
+# local.properties is ignored by Git.
+AI_API_KEY=replace_me
+AI_API_BASE_URL=https://api.openai.com/v1
+AMAP_WEB_KEY=replace_me
+AMAP_ANDROID_KEY=replace_me
+MASTO_TOKEN=replace_me

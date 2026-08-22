@@ -46,6 +46,7 @@ import com.amap.api.services.route.RouteSearch.WalkRouteQuery;
 import com.amap.api.services.route.WalkRouteResult;
 import com.amap.api.services.route.WalkPath;
 import com.amap.api.services.route.WalkStep;
+import com.example.walkpromote22.BuildConfig;
 import com.example.walkpromote22.ChatbotFragments.ChatbotFragment;
 import com.example.walkpromote22.data.dao.LocationDao;
 import com.example.walkpromote22.data.database.AppDatabase;
@@ -80,7 +81,7 @@ import okhttp3.Response;
  * 2. 根据目标点规划推荐路线（导航规划），调用路线规划 API 得到沿路拐点后绘制
  */
 public class MapTool extends LinearLayout {
-    private static final String AMAP_KEY = "c544938179068737b29bcd4456a87428";
+    private static final String AMAP_KEY = BuildConfig.AMAP_WEB_KEY;
 
     private MapView mapView;
     // 在 MapContainerView 类中添加成员变量：
@@ -1088,7 +1089,6 @@ public class MapTool extends LinearLayout {
 
 
 }
-
 
 
 

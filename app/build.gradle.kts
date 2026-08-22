@@ -17,6 +17,14 @@ val localProps = Properties().apply {
 }
 val mastoToken: String = (localProps.getProperty("MASTO_TOKEN")
     ?: System.getenv("MASTO_TOKEN") ?: "").trim()
+val aiApiKey: String = (localProps.getProperty("AI_API_KEY")
+    ?: System.getenv("AI_API_KEY") ?: "").trim()
+val aiApiBaseUrl: String = (localProps.getProperty("AI_API_BASE_URL")
+    ?: System.getenv("AI_API_BASE_URL") ?: "https://api.openai.com/v1").trim()
+val amapWebKey: String = (localProps.getProperty("AMAP_WEB_KEY")
+    ?: System.getenv("AMAP_WEB_KEY") ?: "").trim()
+val amapAndroidKey: String = (localProps.getProperty("AMAP_ANDROID_KEY")
+    ?: System.getenv("AMAP_ANDROID_KEY") ?: "").trim()
 
 android {
     namespace = "com.example.walkpromote22"
@@ -35,6 +43,10 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "MASTO_TOKEN", "\"${mastoToken}\"")
+        buildConfigField("String", "AI_API_KEY", "\"${aiApiKey}\"")
+        buildConfigField("String", "AI_API_BASE_URL", "\"${aiApiBaseUrl}\"")
+        buildConfigField("String", "AMAP_WEB_KEY", "\"${amapWebKey}\"")
+        manifestPlaceholders["AMAP_ANDROID_KEY"] = amapAndroidKey
     }
 
     buildTypes {
@@ -159,4 +171,3 @@ dependencies {
     implementation ("androidx.sqlite:sqlite-framework:2.3.1")
 
 }
-

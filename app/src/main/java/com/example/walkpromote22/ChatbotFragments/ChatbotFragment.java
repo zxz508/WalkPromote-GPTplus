@@ -73,6 +73,7 @@ import com.amap.api.services.core.LatLonPoint;
 import com.amap.api.services.route.BusRouteResult;
 import com.amap.api.services.route.DriveRouteResult;
 import com.amap.api.services.route.RideRouteResult;
+import com.example.walkpromote22.BuildConfig;
 import com.amap.api.services.route.RouteSearch;
 import com.amap.api.services.route.WalkRouteResult;
 import com.example.walkpromote22.Manager.RouteSyncManager;
@@ -1983,7 +1984,7 @@ public class ChatbotFragment extends Fragment {
      * 模拟从安全存储中获取 API 密钥的逻辑（请根据实际情况修改）
      */
     private String getApiKeyFromSecureStorage() {
-        return "sk-O62I7CQRETZ1dSFevmJWqdsJtsfWmg91sbBdWY8tJDRbgYTm";
+        return BuildConfig.AI_API_KEY;
     }
 
     public void addWeeklyExerciseChart(Map<String, Integer> stepsMap, Map<String, Float> distanceMap, Map<String, Float> calorieMap) {

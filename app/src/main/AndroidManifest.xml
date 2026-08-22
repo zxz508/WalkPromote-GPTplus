@@ -70,7 +70,7 @@
 
         <meta-data
             android:name="com.amap.api.v2.apikey"
-            android:value="d1fc30a2c3678840201538e3a1cfd0dd"/>
+            android:value="${AMAP_ANDROID_KEY}"/>
 
 
 
